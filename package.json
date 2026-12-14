@@ -1,0 +1,51 @@
+{
+  "name": "oa-pdf-retrieval",
+  "version": "0.1.0",
+  "description": "Find, download and read open-access full-text PDFs for a list of citations (OpenAlex, Europe PMC, Semantic Scholar, Crossref), with a guarded title-search recovery agent. Extracted from Sieve.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "import": "./dist/text.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx test/unit.test.ts",
+    "test:live": "tsx test/live.test.ts"
+  },
+  "peerDependencies": {
+    "pdfjs-dist": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "pdfjs-dist": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "pdfjs-dist": "^6.2.108",
+    "tsx": "^4.23.12",
+    "typescript": "^5"
+  }
+}
