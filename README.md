@@ -16,6 +16,15 @@ Find, download and read **open-access** full-text PDFs for a list of citations. 
 
 Open access only: paywalls, logins and bot challenges are never worked around — that candidate just fails.
 
+## Install
+
+```bash
+npm install github:sleepyheadjw/oa-pdf-retrieval
+npm install pdfjs-dist   # only if you use oa-pdf-retrieval/text
+```
+
+The package builds itself on install (`prepare` script). Node 20.3+.
+
 ## Use it in a Node pipeline
 
 ```ts
@@ -98,7 +107,7 @@ await retrievePdfs(citations, { fetcher, brain });
 
 ```bash
 npm test           # offline: title gate, recovery guardrails, proxy auth/SSRF refusals, orchestrator
-npm run test:live  # network: real OpenAlex/Crossref/PLOS/arXiv lookups, download and text extraction
+npm run test:live  # network: real lookups, downloads, text extraction, and the proxy handler end to end
 ```
 
 ## Known limits

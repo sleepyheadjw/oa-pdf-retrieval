@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "engines": {
-    "node": ">=18.17"
+    "node": ">=20.3"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -32,7 +32,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx test/unit.test.ts",
-    "test:live": "tsx test/live.test.ts"
+    "test:live": "tsx test/live.test.ts && tsx test/proxy.test.ts",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "pdfjs-dist": ">=4"
